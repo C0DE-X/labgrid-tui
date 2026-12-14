@@ -349,7 +349,7 @@ class LabgridTUI(App):
             ("", "st"),
             ("Exporter", "name"),
             ("Hostname", "host"),
-            ("Resources", "res"),
+            ("Available", "avail"),
             ("In use", "use"),
             ("Places", "places"),
         ]:
@@ -642,15 +642,12 @@ class LabgridTUI(App):
         selected = self._selected_key(table)
         table.clear()
         for r in self.exporter_rows:
-            if not r.online:
-                st, style = Text("✕", style="bold red"), "red"
-                res = Text("offline", style="red")
-            elif r.unavailable:
-                st, style = Text("!", style="bold yellow"), ""
-                res = Text(f"{r.resources} ({r.unavailable} unavailable)", style="yellow")
-            else:
+            if r.online:
                 st, style = Text("●", style="green"), ""
-                res = str(r.resources)
+                avail = Text("online", style="green")
+            else:
+                st, style = Text("✕", style="bold red"), "red"
+                avail = Text("offline", style="red")
             host = Text(r.fqdn or "–", style="dim" if r.hostname_stale or not r.fqdn else "")
             if r.hostname_stale:
                 host.append("  (last seen)", style="dim italic")
@@ -660,7 +657,7 @@ class LabgridTUI(App):
                 st,
                 Text(r.name, style=style),
                 host,
-                res,
+                avail,
                 use,
                 self._cell(places, "places"),
                 key=r.name,
@@ -839,7 +836,7 @@ class LabgridTUI(App):
         self.render_tables()
 
     def exporter_cell(self, place: str) -> Text:
-        """'rack2', 'rack2, rack3', offline 'gone ✕' (red), unavailable 'rack2 !' (yellow)."""
+        """'rack2', 'rack2, rack3', offline 'gone ✕' (red)."""
         cell = Text()
         infos = self.exporters.get(place, [])
         if not infos:
@@ -852,8 +849,6 @@ class LabgridTUI(App):
             label = info.label(self.config.ui.exporter_display)
             if not info.online:
                 cell.append(f"{label} ✕", style="bold red")
-            elif info.unavailable:
-                cell.append(f"{label} !", style="yellow")
             else:
                 cell.append(label)
         return cell
