@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). It is generated from the commit
 history with [git-cliff](https://git-cliff.org).
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- Show exporter availability instead of resource counts ([17b1230](https://github.com/C0DE-X/labgrid-tui/commit/17b1230415a89a8e20c9d820771e5bf66c5999fe))
+
 ## [0.2.0] - 2026-11-20
 
 ### Added
@@ -34,6 +40,7 @@ release places, with an overview of the exporters.
 
 - Make live updates arrive immediately ([71a0a66](https://github.com/C0DE-X/labgrid-tui/commit/71a0a66061fda5b26a2c0247fd9fea2c6da40e97))
 
+[0.3.0]: https://github.com/C0DE-X/labgrid-tui/compare/v0.2.0..v0.3.0
 [0.2.0]: https://github.com/C0DE-X/labgrid-tui/compare/v0.1.0..v0.2.0
 [0.1.0]: https://github.com/C0DE-X/labgrid-tui/releases/tag/v0.1.0
 
