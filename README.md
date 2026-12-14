@@ -14,10 +14,9 @@ without typing `labgrid-client` commands.
 
 `●` yours · `○` free · `◐` reserved · `✕` held by someone else · `⚠` held longer than `stale_hours`
 
-Exporter column: `rack2 !` some of the place's resources are unavailable · `rack5 ✕` exporter
-offline, or the match pattern is misspelled (no resource matches it) · `no matches` the place
-has no match patterns, so it isn't linked to any exporter. `Enter` shows which pattern resolved
-to what.
+Exporter column: `rack5 ✕` exporter offline, or the match pattern is misspelled (no resource
+matches it) · `no matches` the place has no match patterns, so it isn't linked to any exporter.
+`Enter` shows which pattern resolved to what.
 
 ## Install
 
@@ -122,7 +121,7 @@ uses.
   resource path). Set `ui.exporter_display` to `host` or `fqdn` to show the hostname there
   instead.
 - **Exporters tab (`2`):** one row per exporter with status, **hostname** (the FQDN of the
-  machine the exporter runs on), resources (and how many are unavailable), how many of its
+  machine the exporter runs on), whether it is online or offline, how many of its
   places are in use, and which places it serves. `Enter` jumps to the Places tab filtered to
   that exporter.
 

@@ -122,3 +122,30 @@ async def test_debug_console(tmp_path):
         assert (
             len(lines) == 3 and "\terror\t0.50s\taction\tlabgrid-client -p k1 acquire\t" in lines[1]
         )
+
+
+async def test_exporter_availability_ignores_unavailable_resources():
+    """An exporter with an unconnected resource is just 'online' – no '!' marker."""
+    from labgrid_tui.parser import parse_resources
+
+    app = _app()
+    async with app.run_test(size=(140, 30)) as pilot:
+        app.places = parse_places(PLACES)
+        app.resources = parse_resources(
+            "Exporter 'rack2':\n"
+            "  Group 'board1' (rack2/board1/*):\n"
+            "    Resource 'NetworkService' (rack2/board1/NetworkService[/NetworkService]):\n"
+            "      {'acquired': None, 'avail': True, 'cls': 'NetworkService', "
+            "'params': {'address': 'x', 'username': 'root'}}\n"
+            "    Resource 'Power' (rack2/board1/NetworkPowerPort[/NetworkPowerPort]):\n"
+            "      {'acquired': None, 'avail': False, 'cls': 'NetworkPowerPort', "
+            "'params': {'host': 'rack2.lab.example.com'}}\n"
+        )
+        app.render_tables()
+        await pilot.pause()
+        exporters = app.query_one("#exporters")
+        assert "avail" in {k.value for k in exporters.columns}
+        assert "res" not in {k.value for k in exporters.columns}
+        st, _name, _host, avail, *_ = exporters.get_row("rack2")
+        assert (str(st), str(avail)) == ("●", "online")
+        assert str(app.exporter_cell("imx8-01")) == "rack2"
